@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: webhookhub
+  datasource:
+    url: jdbc:postgresql://localhost:5436/webhook_hub
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  webhook:
+    max-attempts: 5
+    worker-interval-ms: 10000
+    timeout-ms: 5000
